@@ -1,0 +1,287 @@
+/* ===== FILTRO MAESTRO INTELIGENTE =====
+
+/* Contenedor principal de filtros */
+.master-filters-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 380px;
+  flex-shrink: 0;
+}
+
+.master-filters-section.half-width {
+  max-width: 50%;
+}
+
+.master-filters-section.quarter-width {
+  max-width: 25%;
+}
+
+.master-filters-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+.master-filters-title::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  background: var(--primary);
+  border-radius: 2px;
+  margin-right: 8px;
+}
+
+/* Buscador dentro de filtros */
+.master-filter-search {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.master-filter-search:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.1);
+}
+
+/* Opciones de filtro */
+.master-filter-option {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin: 4px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.master-filter-option:hover:not(.active) {
+  background: var(--background-subtle);
+}
+
+.master-filter-option.active {
+  background: rgba(30, 58, 138, 0.1);
+  color: var(--primary);
+}
+
+.master-filter-option .filter-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.master-filter-option .filter-label {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.master-filter-option .filter-count {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-left: auto;
+  background: var(--background-subtle);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Pills de filtros activos */
+.filter-pills-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: rgba(30, 58, 138, 0.1);
+  border: 1px solid rgba(30, 58, 138, 0.3);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  color: var(--primary);
+  white-space: nowrap;
+  margin: 2px;
+  transition: all 0.2s;
+}
+
+.filter-pill .pill-close {
+  margin-left: 6px;
+  cursor: pointer;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.filter-pill .pill-close:hover {
+  color: var(--primary);
+}
+
+/* Barra de precio con slider */
+.price-slider-wrapper {
+  margin: 16px 0;
+}
+
+.price-slider {
+  width: 100%;
+  height: 6px;
+  -webkit-appearance: none;
+  border-radius: 3px;
+  background: var(--border);
+  outline: none;
+}
+
+.price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--primary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.price-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.price-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--primary);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+/* Display de rango de precio */
+.price-range-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text);
+}
+
+/* Sección de categorías desplegables */
+.dropdown-filter {
+  position: relative;
+}
+
+.dropdown-trigger {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+
+.dropdown-trigger:hover {
+  border-color: var(--primary);
+}
+
+.dropdown-trigger:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-arrow {
+  width: 0;
+  height: 0;
+  border-left: 4px solid var(--primary);
+  border-right: 4px solid transparent;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform 0.2s;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: none;
+  z-index: 100;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.dropdown-menu.open {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+  background: var(--background-subtle);
+}
+
+.dropdown-item .item-count {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-left: 8px;
+  background: var(--background-subtle);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .master-filters-section {
+    position: relative;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+  
+  .master-filters-section.half-width,
+  .master-filters-section.quarter-width {
+    max-width: 100%;
+  }
+  
+  .dropdown-menu {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    width: calc(100vw - 40px);
+    margin: 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+}
